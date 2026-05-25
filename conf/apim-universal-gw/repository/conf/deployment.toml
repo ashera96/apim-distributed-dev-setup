@@ -1,5 +1,5 @@
 [server]
-hostname = "localhost"
+hostname = "[::1]"
 server_role = "default"
 
 [user_store]
@@ -31,7 +31,7 @@ password = "wso2carbon"
 
 # key manager implementation
 [apim.key_manager]
-service_url = "https://localhost:9443/services/"
+service_url = "https://[::1]:9443/services/"
 username= "$ref{super_admin.username}"
 password= "$ref{super_admin.password}"
 
@@ -40,8 +40,8 @@ password= "$ref{super_admin.password}"
 enable = true
 username = "$ref{super_admin.username}"
 password = "$ref{super_admin.password}"
-service_url = "https://localhost:9443/services/"
-event_listening_endpoints = ["tcp://localhost:5672"]
+service_url = "https://[::1]:9443/services/"
+event_listening_endpoints = ["tcp://[::1]:5672"]
 
 # JWT Generation
 #[apim.jwt]
@@ -58,11 +58,11 @@ event_listening_endpoints = ["tcp://localhost:5672"]
 gateway_labels =["Default"]
 
 [apim.throttling]
-throttle_decision_endpoints = ["tcp://localhost:5673"]
+throttle_decision_endpoints = ["tcp://[::1]:5673"]
 
 [[apim.throttling.url_group]]
-traffic_manager_urls = ["tcp://localhost:9612"]
-traffic_manager_auth_urls = ["ssl://localhost:9712"]
+traffic_manager_urls = ["tcp://[::1]:9612"]
+traffic_manager_auth_urls = ["ssl://[::1]:9712"]
 
 [apim.analytics]
 enable = false

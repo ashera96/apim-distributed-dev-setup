@@ -4,6 +4,8 @@ MYSQL_USER=wso2carbon
 MYSQL_PASSWORD=wso2carbon
 WSO2AM_SHARED_DB=WSO2AM_SHARED_DB
 WSO2AM_DB=WSO2AM_DB
+
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-21.jdk/Contents/Home
 UPDATE_PACKS=""
 UPDATE_STAGING=""
 PACKS_DIR=""
@@ -29,7 +31,7 @@ wait_for_service_start() {
     local max_retries=30
     local counter=0
     while [ $counter -lt $max_retries ]; do
-        if curl --silent --fail http://localhost:$check_port/services/Version > /dev/null; then
+        if curl --silent --fail http://[::1]:$check_port/services/Version > /dev/null; then
             echo "$service_name is up and running"
             return 0
         fi
@@ -319,6 +321,10 @@ print_title "Copying mysql-connector-j-8.4.0.jar"
 cp -v ./lib/mysql-connector-j-8.4.0.jar ./components/wso2am-acp/repository/components/lib/
 cp -v ./lib/mysql-connector-j-8.4.0.jar ./components/wso2am-tm/repository/components/lib/
 cp -v ./lib/mysql-connector-j-8.4.0.jar ./components/wso2am-universal-gw/repository/components/lib/
+
+# Ensure IPv6-only network exists
+docker network inspect ipv6-only-test > /dev/null 2>&1 || \
+  docker network create --ipv6 --subnet "fd00::/64" ipv6-only-test
 
 # Start docker containers
 print_title "Starting docker containers"

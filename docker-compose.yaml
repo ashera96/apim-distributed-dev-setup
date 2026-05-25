@@ -20,6 +20,12 @@ services:
       timeout: 60s
       retries: 5
       start_period: 80s
+    networks:
+      - ipv6-only-test
 
 volumes:
   mysql-apim-data:
+
+networks:
+  ipv6-only-test:
+    external: true

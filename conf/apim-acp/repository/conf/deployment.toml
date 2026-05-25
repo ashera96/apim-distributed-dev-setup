@@ -1,5 +1,5 @@
 [server]
-hostname = "localhost"
+hostname = "[::1]"
 #offset=0
 base_path = "${carbon.protocol}://${carbon.host}:${carbon.management.port}"
 #discard_empty_caches = false
@@ -59,13 +59,13 @@ provider = "wso2"
 display_in_api_console = true
 description = "This is a hybrid gateway that handles both production and sandbox token traffic."
 show_as_token_endpoint_url = true
-service_url = "https://localhost:9445/services/"
+service_url = "https://[::1]:9445/services/"
 username= "${admin.username}"
 password= "${admin.password}"
-ws_endpoint = "ws://localhost:9101"
-wss_endpoint = "wss://localhost:8101"
-http_endpoint = "http://localhost:8282"
-https_endpoint = "https://localhost:8245"
+ws_endpoint = "ws://[::1]:9101"
+wss_endpoint = "wss://[::1]:8101"
+http_endpoint = "http://[::1]:8282"
+https_endpoint = "https://[::1]:8245"
 
 [[oauth.extensions.token_types]]
 name = "JWT"
@@ -170,7 +170,7 @@ name = "org.wso2.is.notification.ApimOauthEventInterceptor"
 order = 1
 
 [event_listener.properties]
-notification_endpoint = "https://localhost:${mgt.transport.https.port}/internal/data/v1/notify"
+notification_endpoint = "https://[::1]:${mgt.transport.https.port}/internal/data/v1/notify"
 username = "${admin.username}"
 password = "${admin.password}"
 'header.X-WSO2-KEY-MANAGER' = "default"
@@ -179,9 +179,9 @@ password = "${admin.password}"
 enable = true
 username = "$ref{super_admin.username}"
 password = "$ref{super_admin.password}"
-service_url = "https://localhost:9443/services/"
-event_listening_endpoints = ["tcp://localhost:5672"]
+service_url = "https://[::1]:9443/services/"
+event_listening_endpoints = ["tcp://[::1]:5672"]
 
 [[apim.event_hub.publish.url_group]]
-urls = ["tcp://localhost:9611"]
-auth_urls = ["ssl://localhost:9711"]
+urls = ["tcp://[::1]:9611"]
+auth_urls = ["ssl://[::1]:9711"]
